@@ -1,0 +1,43 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model FareRecord {
+  id          Int      @id @default(autoincrement())
+  route       String   // e.g. "DEL-BOM"
+  origin      String   // e.g. "Delhi (DEL)"
+  destination String   // e.g. "Mumbai (BOM)"
+  airline     String   // e.g. "IndiGo"
+  travelClass String   // "Economy" | "Business"
+  price       Float
+  source      String   // e.g. "MockOTA1"
+  scrapedAt   DateTime @default(now())
+}
+
+model IndexSnapshot {
+  id           Int      @id @default(autoincrement())
+  route        String?  // null = national index
+  indexValue   Float    // e.g. 118.4
+  baseValue    Float    // e.g. 100.0
+  pctChange    Float    // e.g. 2.3
+  calculatedAt DateTime @default(now())
+}
+
+model CpiReference {
+  id       Int    @id @default(autoincrement())
+  month    String // e.g. "2026-08"
+  cpiValue Float  // e.g. 112.5
+}
+
+model ScrapeJobLog {
+  id             Int      @id @default(autoincrement())
+  source         String
+  status         String   // "success" | "failed"
+  recordsFetched Int
+  runAt          DateTime @default(now())
+}
